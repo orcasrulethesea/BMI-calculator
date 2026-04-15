@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Body Mass Index Calculator</title>
+
+<style>
+label{
+     display: inline-block;
+     width: 120px;
+}
+body{
+     font-family: Arial;
+     margin: 40px;
+}
+input{
+     margin: 6px;
+     padding: 8px;
+     width: 150px;
+}
+button{
+     padding: 10px;
+     margin-top: 10px;
+}
+h2{
+     text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Body Mass Index (BMI) Calculator</h2>
+
+<label>Age:</label> <input id="age" type="number"><br><br>
+
+<label>Height (cm):</label> <input id="height" type="number" step="0.01"><br><br>
+
+<label>Weight (kg):</label> <input id="weight" type="number" step="0.1"><br><br>
+
+<button onclick="calculate()">Calculate BMI</button>
+
+<h3 id="result"></h3>
+
+<!-- Progress bar -->
+<div class="bar">
+  <div id="progress" class="progress"></div>
+</div>
+
+<script>
+function calculate(){
+    let age = Number(document.getElementById("age").value);
+    let height = Number(document.getElementById("height").value);
+    let weight = Number(document.getElementById("weight").value);
+
+    // Validation
+    if(!age || !height || !weight){
+        document.getElementById("result").innerHTML = "Please fill all fields.";
+        return;
+    }
+
+    height = height / 100;
+    let bmi = weight / (height * height);
+
+    let category = "";
+    let risk = "";
+    let advice = "";
+
+    if(bmi < 18.5){
+        category = "Underweight";
+        risk = "Risk: Weak immunity, nutrient deficiency, bone loss.";
+        advice = "You may need more calories and nutrients. Focus on balanced meals.";
+    } 
+    else if(bmi < 25){
+        category = "Normal weight";
+        risk = "Risk: Low risk, maintain healthy lifestyle.";
+        advice = "Your weight is in a healthy range. Maintain your current lifestyle.";
+    } 
+    else if(bmi < 30){
+        category = "Overweight";
+        risk = "Risk: Heart disease, high blood pressure, joint pain.";
+        advice = "Consider regular exercise and a controlled diet.";
+    } 
+    else {
+        category = "Obese";
+        risk = "Risk: Diabetes, heart disease, stroke, sleep apnea.";
+        advice = "Higher health risks. Medical advice and lifestyle changes are recommended.";
+    }
+
+    // Healthy weight range
+    let minWeight = 18.5 * height * height;
+    let maxWeight = 24.9 * height * height;
+
+    document.getElementById("result").innerHTML =
+        "Age: " + age + "<br>" +
+        "BMI = " + bmi.toFixed(2) + " (" + category + ")<br>" +
+        risk + "<br><br>" +
+        "Healthy weight range: " + minWeight.toFixed(1) + " kg - " + maxWeight.toFixed(1) + " kg<br><br>" +
+        advice;
+}
+</script>
+
+</body>
+</html>
